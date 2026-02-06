@@ -1,0 +1,31 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: demo
+  
+  # Timeout configurations
+  mvc:
+    async:
+      request-timeout: 30000 # 30 seconds
+
+# Custom application properties
+app:
+  retry:
+    max-attempts: 3  # Initial attempt + 2 retries
+    initial-interval: 1000  # 1 second
+    multiplier: 2.0  # Exponential backoff
+    max-interval: 5000  # Max 5 seconds between retries
+  
+  timeout:
+    default: 5000  # 5 seconds
+    long-operation: 10000  # 10 seconds
+
+# Logging
+logging:
+  level:
+    com.example.demo: DEBUG
+    org.springframework.retry: DEBUG

@@ -1,0 +1,204 @@
+{
+	"info": {
+		"_postman_id": "error-handling-demo-2026",
+		"name": "Error Handling Demo API",
+		"description": "Comprehensive error handling demonstration with timeout, retry, fallback, and proper HTTP status codes",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/demo/health",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "demo", "health"]
+				},
+				"description": "Check if the service is running"
+			},
+			"response": []
+		},
+		{
+			"name": "2. List All Endpoints",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/demo/endpoints",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "demo", "endpoints"]
+				},
+				"description": "Get a list of all available endpoints"
+			},
+			"response": []
+		},
+		{
+			"name": "3. Success Response (200)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/demo/success",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "demo", "success"]
+				},
+				"description": "Demonstrates a successful response with HTTP 200 status code"
+			},
+			"response": []
+		},
+		{
+			"name": "4. Timeout Handling (408)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/demo/timeout",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "demo", "timeout"]
+				},
+				"description": "Demonstrates timeout handling with HTTP 408 Request Timeout status code. The operation takes 6 seconds and triggers a timeout exception."
+			},
+			"response": []
+		},
+		{
+			"name": "5. Retry Logic (200 after retries)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/demo/retry",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "demo", "retry"]
+				},
+				"description": "Demonstrates retry logic with max 2 retries (3 total attempts). Check the console logs to see retry attempts with exponential backoff (1s, 2s). Succeeds on the 3rd attempt."
+			},
+			"response": []
+		},
+		{
+			"name": "6. Resource Not Found (404)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/demo/not-found",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "demo", "not-found"]
+				},
+				"description": "Demonstrates resource not found error with HTTP 404 status code and user-friendly error message"
+			},
+			"response": []
+		},
+		{
+			"name": "7. Internal Server Error (500)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/demo/server-error",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "demo", "server-error"]
+				},
+				"description": "Demonstrates internal server error with HTTP 500 status code and fallback error message"
+			},
+			"response": []
+		},
+		{
+			"name": "8. Validation Error (400)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/demo/validation",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "demo", "validation"]
+				},
+				"description": "Demonstrates validation error with HTTP 400 Bad Request status code"
+			},
+			"response": []
+		},
+		{
+			"name": "9. Fallback Response",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/demo/fallback",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "demo", "fallback"]
+				},
+				"description": "Demonstrates fallback response when primary service is unavailable"
+			},
+			"response": []
+		},
+		{
+			"name": "10. POST Validation - Valid Data (201)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john.doe@example.com\",\n    \"phone\": \"1234567890\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/demo/validate",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "demo", "validate"]
+				},
+				"description": "Demonstrates successful validation with HTTP 201 Created status code"
+			},
+			"response": []
+		},
+		{
+			"name": "11. POST Validation - Invalid Data (400)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"\",\n    \"email\": \"invalid-email\",\n    \"phone\": \"123\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/demo/validate",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "demo", "validate"]
+				},
+				"description": "Demonstrates validation errors with HTTP 400 Bad Request status code and detailed error messages for each field"
+			},
+			"response": []
+		}
+	]
+}
